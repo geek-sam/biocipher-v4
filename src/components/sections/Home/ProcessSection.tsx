@@ -71,10 +71,15 @@ const processes: Process[] = [
 
 const ProcessSection = () => {
   // "from" is the stage the marker sets out from when a card opens
-  const [{ activeIndex, from }, setOpen] = useState({ activeIndex: 0, from: -1 });
+  const [{ activeIndex, from }, setOpen] = useState({
+    activeIndex: 0,
+    from: -1,
+  });
   const setActiveIndex = (index: number) =>
     setOpen((open) =>
-      open.activeIndex === index ? open : { activeIndex: index, from: open.activeIndex },
+      open.activeIndex === index
+        ? open
+        : { activeIndex: index, from: open.activeIndex },
     );
   const [mobileIndex, setMobileIndex] = useState(0);
 
@@ -112,7 +117,7 @@ const ProcessSection = () => {
                 data-active={isActive}
                 className={`stage relative min-w-0 cursor-pointer overflow-hidden ${
                   isActive
-                    ? "petal bg-mist text-ink shadow-[0_24px_60px_-38px_rgb(33_26_66/0.5)]"
+                    ? "petal bg-mist text-ink shadow-[0_24px_60px_-38px_rgb(192_132_252/0.5)]"
                     : "rounded-[28px_6px] bg-[#dbe5f1] text-ink hover:bg-[#c3cfe2]"
                 }`}
               >
@@ -135,7 +140,11 @@ const ProcessSection = () => {
                     isActive ? "opacity-100 delay-300" : "opacity-0"
                   }`}
                 >
-                  <StageStrand stage={index} from={isActive ? from : index} running={isActive} />
+                  <StageStrand
+                    stage={index}
+                    from={isActive ? from : index}
+                    running={isActive}
+                  />
                   <div className="absolute inset-0 flex flex-col p-10 pl-12 lg:p-14">
                     <span className="text-lg font-medium text-azure">
                       {isActive ? process.phase : ""}
@@ -192,7 +201,9 @@ const ProcessSection = () => {
               >
                 {/* Header */}
                 <div className="flex items-center justify-between">
-                  <span className="text-base font-medium text-azure">{process.phase}</span>
+                  <span className="text-base font-medium text-azure">
+                    {process.phase}
+                  </span>
 
                   <div className="flex gap-1.5">
                     {[1, 2, 3, 4, 5, 6].map((dot) => (
@@ -209,9 +220,7 @@ const ProcessSection = () => {
                 {/* Content */}
                 <div className="mt-auto">
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="text-2xl text-ink-2">
-                      {process.icon}
-                    </span>
+                    <span className="text-2xl text-ink-2">{process.icon}</span>
 
                     <h3 className="title text-2xl">{process.title}</h3>
                   </div>

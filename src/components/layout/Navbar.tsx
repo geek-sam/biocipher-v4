@@ -18,7 +18,7 @@ const Navbar: React.FC = () => {
         {/* Logo */}
         <a
           href="/"
-          className="pointer-events-auto flex h-14 shrink-0 items-center rounded-[22px_5px] bg-paper px-4 shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)]"
+          className="pointer-events-auto flex h-14 shrink-0 items-center rounded-[22px_5px] bg-paper px-4 shadow-[0_10px_30px_-12px_rgb(33_26_66/0.25)]"
         >
           <img
             src="/images/logo.png"
@@ -29,7 +29,7 @@ const Navbar: React.FC = () => {
 
         <div className="pointer-events-auto flex items-center gap-2">
           {/* Desktop Navigation */}
-          <nav className="hidden h-14 items-center gap-1 rounded-[22px_5px] bg-white/90 px-2 text-ink shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] backdrop-blur-xl md:flex">
+          <nav className="hidden h-14 items-center gap-1 rounded-[22px_5px] bg-white/90 px-2 text-ink shadow-[0_10px_30px_-12px_rgb(33_26_66/0.25)] backdrop-blur-xl md:flex">
             {links.map((link) => (
               <a
                 key={link.label}
@@ -42,7 +42,10 @@ const Navbar: React.FC = () => {
             ))}
           </nav>
 
-          <a href="/contact" className="btn btn-night hidden h-14 !px-2 !pl-5 whitespace-nowrap shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] sm:inline-flex">
+          <a
+            href="/contact"
+            className="btn btn-night hidden h-14 !px-2 !pl-5 whitespace-nowrap shadow-[0_10px_30px_-12px_rgb(33_26_66/0.25)] sm:inline-flex"
+          >
             Book a call
             <img
               src="/team/koraline.png"
@@ -57,7 +60,7 @@ const Navbar: React.FC = () => {
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
-            className="flex h-14 w-14 items-center justify-center rounded-[22px_5px] bg-white/90 text-xl text-ink shadow-[0_10px_30px_-12px_rgb(33_26_66/0.45)] backdrop-blur-xl md:hidden"
+            className="flex h-14 w-14 items-center justify-center rounded-[22px_5px] bg-white/90 text-xl text-ink shadow-[0_10px_30px_-12px_rgb(33_26_66/0.25)] backdrop-blur-xl md:hidden"
           >
             {menuOpen ? "×" : "☰"}
           </button>

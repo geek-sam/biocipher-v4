@@ -7,30 +7,32 @@ interface ServiceCardProps {
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
   return (
-    <article className="petal grid h-full grid-cols-1 overflow-hidden bg-mist shadow-[0_-18px_60px_-40px_rgb(33_26_66/0.7)] lg:grid-cols-[1.08fr_1fr]">
+    <article className="petal grid h-full grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden bg-mist shadow-[0_-18px_60px_-40px_rgb(192_132_252/0.6)] lg:grid-cols-[1.08fr_1fr] lg:grid-rows-1">
       {/* LEFT CONTENT */}
-      <div className="flex min-h-0 flex-col px-7 pt-12 pb-8 md:px-14 md:pt-14 md:pb-12">
+      <div className="flex min-h-0 flex-col px-5 pt-6 pb-4 sm:px-8 sm:pt-8 sm:pb-5 lg:px-11 lg:pt-10 lg:pb-8">
         {/* Category and Number */}
-        <div className="flex items-baseline justify-between gap-4 text-base font-medium">
+        <div className="flex items-baseline justify-between gap-4 text-xs font-medium sm:text-sm lg:text-[15px]">
           <span className="text-azure">{service.category}</span>
           <span className="text-ink-2 tabular-nums">{service.number}</span>
         </div>
 
-        <h3 className="title mt-5 max-w-[15em] !text-[clamp(1.75rem,2.9vw,3rem)] !leading-[1.06] !tracking-[-0.035em] text-ink">
+        <h3 className="title mt-2 max-w-[16em] !text-[clamp(1.25rem,2.4vw,2.35rem)] !leading-[1.08] !tracking-[-0.03em] text-ink lg:mt-3.5">
           {service.title}
         </h3>
-        <p className="mt-5 max-w-[34em] text-base leading-relaxed text-ink-2 md:text-[17px]">
+        <p className="mt-2 max-w-[36em] text-[13px] leading-snug text-ink-2 sm:text-sm sm:leading-relaxed lg:mt-3.5 lg:text-[15px]">
           {service.description}
         </p>
 
         {/* Offerings */}
-        <div className="mt-auto pt-9">
-          <h4 className="text-[15px] font-semibold text-ink">What we offer</h4>
-          <ul className="mt-3 grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
+        <div className="mt-auto pt-4 lg:pt-6">
+          <h4 className="text-xs font-semibold text-ink sm:text-[13px] lg:text-[14px]">
+            What we offer
+          </h4>
+          <ul className="mt-2 grid grid-cols-2 gap-x-3 border-t border-line sm:gap-x-6 lg:mt-2.5 lg:gap-x-7">
             {service.offerings.map((offering) => (
               <li
                 key={offering}
-                className="border-b border-line py-3 text-[15px] leading-snug text-ink"
+                className="border-b border-line py-1.5 text-[11.5px] leading-tight text-ink sm:py-2 sm:text-[13px] lg:py-2.5 lg:text-[14px]"
               >
                 {offering}
               </li>
@@ -40,8 +42,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
       </div>
 
       {/* RIGHT IMAGE */}
-      <div className="p-3 pt-0 lg:pt-3 lg:pl-0">
-        <div className="petal group relative h-full min-h-[440px] overflow-hidden bg-mist lg:min-h-0">
+      <div className="min-h-0 p-2.5 pt-0 sm:p-3 sm:pt-0 lg:pt-3 lg:pl-0">
+        <div className="petal group relative h-full min-h-0 overflow-hidden bg-mist">
           <img
             src={service.image}
             alt={service.category}
@@ -51,25 +53,29 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service }) => {
           <div className="absolute inset-0 bg-gradient-to-t from-mist from-25% via-mist/80 via-50% to-transparent to-80%" />
 
           {/* Testimonial */}
-          <div className="absolute inset-x-0 bottom-0 p-7 text-ink md:p-9">
-            <div className="mb-4 flex gap-1.5">
+          <div className="absolute inset-x-0 bottom-0 p-4 text-ink sm:p-6 lg:p-7">
+            <div className="mb-2 flex gap-1.5 sm:mb-3">
               {[1, 2, 3, 4, 5].map((dot) => (
                 <span key={dot} className="h-2 w-2 rounded-full bg-amethyst" />
               ))}
             </div>
-            <p className="max-w-[27em] text-[17px] leading-[1.45] font-medium text-pretty md:text-lg">
+            <p className="max-w-[27em] text-[13px] leading-snug font-medium text-pretty sm:text-[15px] sm:leading-[1.4] lg:text-base">
               "{service.testimonial}"
             </p>
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-2.5 flex items-center gap-2.5 sm:mt-3.5 sm:gap-3">
               <img
                 src={service.avatar}
                 alt={service.author}
                 loading="lazy"
-                className="h-11 w-11 rounded-[14px_4px] object-cover"
+                className="h-8 w-8 rounded-[10px_3px] object-cover sm:h-10 sm:w-10 sm:rounded-[14px_4px]"
               />
               <div>
-                <p className="text-[15px] font-semibold">{service.author}</p>
-                <p className="text-sm text-ink-2">{service.role}</p>
+                <p className="text-[13px] leading-tight font-semibold sm:text-sm">
+                  {service.author}
+                </p>
+                <p className="text-[11.5px] leading-tight text-ink-2 sm:text-[13px]">
+                  {service.role}
+                </p>
               </div>
             </div>
           </div>

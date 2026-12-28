@@ -95,7 +95,11 @@ const HomeExperience = () => {
             { scale: isMobile ? 1.25 : 1.5, duration: 1.9, ease: "none" },
             0,
           );
-          timeline.to(veil, { opacity: 0.35, duration: 0.5, ease: "none" }, 0.5);
+          timeline.to(
+            veil,
+            { opacity: 0.35, duration: 0.5, ease: "none" },
+            0.5,
+          );
 
           // Reveal final statement
           timeline.to(
@@ -143,7 +147,7 @@ const HomeExperience = () => {
       </div>
 
       {/* STORY OVERLAPS HERO */}
-      <div className="relative z-20 -mt-[100vh] w-full overflow-clip rounded-tl-[var(--petal)] shadow-[0_-30px_80px_-50px_rgb(33_26_66/0.45)]">
+      <div className="relative z-20 -mt-[100vh] w-full overflow-clip rounded-tl-[var(--petal)] shadow-[0_-30px_80px_-50px_rgb(192_132_252/0.45)]">
         <Story />
       </div>
     </div>

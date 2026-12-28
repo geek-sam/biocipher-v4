@@ -478,7 +478,7 @@ body {
     position: relative;
     margin-top: calc(var(--petal) * -1);
     border-top-left-radius: var(--petal);
-    box-shadow: 0 -30px 80px -50px rgb(33 26 66 / 0.35);
+    box-shadow: 0 -30px 80px -50px rgb(192 132 252 / 0.35);
   }
   .sheet-flip {
     border-top-left-radius: 0;
@@ -569,8 +569,10 @@ body {
 
 /* A sequencer reading a line: headings are revealed left to right */
 .scan {
-  -webkit-mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat;
-  mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat;
+  -webkit-mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260%
+    100% no-repeat;
+  mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260% 100%
+    no-repeat;
   transition:
     -webkit-mask-position 1.5s cubic-bezier(0.5, 0, 0.2, 1),
     mask-position 1.5s cubic-bezier(0.5, 0, 0.2, 1);
@@ -621,8 +623,10 @@ body {
 .hero-line {
   display: block;
   animation: hero-read 1.4s cubic-bezier(0.5, 0, 0.2, 1) 0.1s both;
-  -webkit-mask: linear-gradient(100deg, #000 44%, transparent 56%) 0 0 / 260% 100% no-repeat;
-  mask: linear-gradient(100deg, #000 44%, transparent 56%) 0 0 / 260% 100% no-repeat;
+  -webkit-mask: linear-gradient(100deg, #000 44%, transparent 56%) 0 0 / 260%
+    100% no-repeat;
+  mask: linear-gradient(100deg, #000 44%, transparent 56%) 0 0 / 260% 100%
+    no-repeat;
   padding-bottom: 0.14em;
   margin-bottom: -0.14em;
 }
@@ -699,16 +703,24 @@ body {
   }
 }
 
-/* Services: cards pin and stack where the viewport has room for them */
+/* Services: cards pin and stack on all screen sizes */
 .service-pin {
-  position: relative;
-  margin-bottom: 20px;
+  position: sticky;
+  top: 84px;
+  height: min(calc(100svh - 104px), 560px);
+  margin-bottom: 24px;
 }
-@media (min-width: 1024px) and (min-height: 760px) {
+@media (min-width: 768px) {
   .service-pin {
-    position: sticky;
+    top: 96px;
+    height: min(calc(100svh - 120px), 560px);
+    margin-bottom: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .service-pin {
     top: 104px;
-    height: min(calc(100svh - 136px), 740px);
+    height: min(calc(100svh - 136px), 560px);
     margin-bottom: 32px;
   }
 }
@@ -740,8 +752,10 @@ body {
   transition-delay: 0s;
 }
 .beat-title {
-  -webkit-mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat;
-  mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260% 100% no-repeat;
+  -webkit-mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260%
+    100% no-repeat;
+  mask: linear-gradient(100deg, #000 44%, transparent 56%) 100% 0 / 260% 100%
+    no-repeat;
   padding-bottom: 0.12em;
   margin-bottom: -0.12em;
   transition:

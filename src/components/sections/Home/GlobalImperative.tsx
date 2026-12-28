@@ -52,7 +52,7 @@ export const imperatives: Imperative[] = [
 const GRID =
   "shell grid grid-cols-1 auto-rows-fr gap-4 md:grid-cols-3 lg:gap-6";
 const FACE =
-  "relative flex min-h-[20rem] flex-col overflow-hidden petal shadow-[0_30px_60px_-34px_rgb(33_26_66/0.55)] [grid-area:1/1] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] md:min-h-[min(30rem,56svh)]";
+  "relative flex min-h-[20rem] flex-col overflow-hidden petal shadow-[0_30px_60px_-34px_rgb(192_132_252/0.45)] [grid-area:1/1] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] md:min-h-[min(30rem,56svh)]";
 const LABEL = "Why Infectious Disease Intelligence Matters Now";
 const EDGE = 24; // space above and below the cards, in px
 const STAGGER = 0.12; // delay between cards, as a share of the spread

@@ -24,7 +24,7 @@ function Panel({
   onCta?: (v: Values) => void;
 }) {
   return (
-    <article className="petal overflow-hidden shadow-[0_24px_60px_-38px_rgb(33_26_66/0.4)] bg-[linear-gradient(#e9f2fa_50%,#fff_50%)]">
+    <article className="petal overflow-hidden shadow-[0_24px_60px_-38px_rgb(192_132_252)] bg-[linear-gradient(#e9f2fa_50%,#fff_50%)] border-2 border-solid border-primary-soft">
       <ValueBanner kind={index} />
       <div className="bg-mist p-6 break-words sm:p-10">
         <h3
