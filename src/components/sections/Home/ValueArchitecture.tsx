@@ -13,7 +13,7 @@ import { value, type Values } from "../../../data/dataConfig";
 import ValueBanner from "./ValueBanners";
 
 /* One accent per audience, like stains on a slide. */
-const accents = ["#27a5de", "#ab7eb7", "#5f97c8", "#8573b8", "#7cc4ee"];
+const accents = ["#7cc4ee", "#7cc4ee", "#7cc4ee", "#7cc4ee", "#7cc4ee"];
 function Panel({
   item,
   index,
@@ -28,7 +28,9 @@ function Panel({
       <ValueBanner kind={index} />
       <div className="bg-mist p-6 break-words sm:p-10">
         <h3
-          className={"title max-w-[24em] text-2xl text-ink xl:text-[2rem] xl:!leading-[1.1]"}
+          className={
+            "title max-w-[24em] text-2xl text-ink xl:text-[2rem] xl:!leading-[1.1]"
+          }
         >
           {item.title}
         </h3>
@@ -69,7 +71,9 @@ function Panel({
 function Heading() {
   return (
     <h2
-      className={"display max-w-[19em] !text-[clamp(1.85rem,3.5vw,3.5rem)] text-ink"}
+      className={
+        "display max-w-[19em] !text-[clamp(1.85rem,3.5vw,3.5rem)] text-ink"
+      }
     >
       Built for Decision-Makers Across the Infectious Disease Ecosystem
     </h2>
@@ -94,12 +98,12 @@ function Tab({
       type="button"
       onClick={onClick}
       aria-current={active ? "true" : undefined}
-      className={`relative w-full cursor-pointer py-3 pr-2 pl-5 text-left text-[15px] leading-snug sm:py-5 sm:pr-4 sm:pl-7 sm:text-lg transition-colors ${active ? "text-ink" : "text-ink-2 hover:text-ink"}`}
+      className={`relative w-full cursor-pointer py-3 pr-2 pl-5 text-left text-[15px] leading-snug sm:py-5 sm:pr-4 sm:pl-7 sm:text-lg transition-colors ${active ? "text-white" : "text-ink-2 hover:text-ink"}`}
     >
       {active && (
         <motion.span
           layoutId="va-active"
-          className="absolute inset-0 rounded-[24px_6px] bg-white"
+          className={`absolute inset-0 rounded-[24px_6px] ${active ? "bg-primary" : "bg-white hover:bg-primary/80"}`}
         />
       )}
       <span className="absolute inset-y-4 left-2.5 w-1 overflow-hidden rounded-full bg-[#d8d0e8]">
@@ -281,10 +285,7 @@ export default function ValueArchitecture({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section
-        aria-label="Tailored Value Architecture"
-        className="under-sheet"
-      >
+      <section aria-label="Tailored Value Architecture" className="under-sheet">
         {roomy && !reduce ? (
           <Pinned onCta={onCta} navHeight={navHeight} />
         ) : (
