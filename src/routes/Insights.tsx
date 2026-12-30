@@ -288,7 +288,7 @@ const Insights: React.FC = () => {
 
             {/* Briefs Grid */}
             {filteredBriefs.length > 0 ? (
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-2">
                 <AnimatePresence mode="popLayout">
                   {filteredBriefs.map((brief, index) => (
                     <BriefCard
