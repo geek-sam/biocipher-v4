@@ -1,269 +1,415 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { ArrowUpRight, Search, X } from "lucide-react";
 import PageHead from "../components/common/PageHead";
 import { Scan } from "../components/common/Reveal";
 
-interface Article {
+type InsightCategory =
+  | "AMR Surveillance"
+  | "Pathogen Genomics"
+  | "Biological AI"
+  | "Precision Medicine"
+  | "Phage Therapeutics";
+
+interface InsightBrief {
   id: number;
-  category: string;
-  date: string;
+  category: InsightCategory;
+  quarter: string;
+  format: string;
+  readTime: string;
   title: string;
-  author?: string;
-  authorRole?: string;
-  image: string;
-  featured?: boolean;
+  summary: string;
+  keyPoints: string[];
 }
 
-const articles: Article[] = [
+const categories: ("All" | InsightCategory)[] = [
+  "All",
+  "AMR Surveillance",
+  "Pathogen Genomics",
+  "Biological AI",
+  "Precision Medicine",
+  "Phage Therapeutics",
+];
+
+const categoryBadgeStyles: Record<InsightCategory, string> = {
+  "AMR Surveillance": "bg-accent-soft text-azure border-azure/20",
+  "Pathogen Genomics": "bg-primary-soft text-primary-dark border-primary/20",
+  "Biological AI": "bg-warning-soft text-[#8a5d17] border-warning/35",
+  "Precision Medicine": "bg-success-soft text-[#2c6b48] border-[#6ba985]/30",
+  "Phage Therapeutics": "bg-[#f3ebf6] text-plum border-plum/20",
+};
+
+const briefs: InsightBrief[] = [
   {
     id: 1,
-    category: "Implementation",
-    date: "March 2, 2026",
-    title: "5 growth levers most companies ignore until it is too late.",
-    image:
-      "https://images.unsplash.com/photo-1508615070457-7baeba4003ab?w=1000",
+    category: "AMR Surveillance",
+    quarter: "Q4 2026",
+    format: "Intelligence Brief",
+    readTime: "6 min read",
+    title:
+      "Closing the Lab-to-Clinic Latency Gap in Multidrug-Resistant Gram-Negative Infections",
+    summary:
+      "An architectural analysis of how integrating rapid genomic AMR markers with hospital stewardship workflows can reduce empirical therapy mismatches in ICU settings.",
+    keyPoints: [
+      "Maps the delay points between specimen accessioning, sequencing turnaround, and bedside antibiotic adjustment.",
+      "Outlines HL7 FHIR R4 handoffs that embed resistance determinant alerts directly inside clinician review queues.",
+      "Highlights how unit-level baseline tracking supports faster antimicrobial stewardship decisions.",
+    ],
   },
   {
     id: 2,
-    category: "Technology Selection",
-    date: "March 2, 2026",
-    title: "Hiring a growth team vs hiring a growth partner.",
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000",
+    category: "Pathogen Genomics",
+    quarter: "Q4 2026",
+    format: "Technical Perspective",
+    readTime: "8 min read",
+    title:
+      "Designing Platform-Agnostic Microbial Genomics Pipelines for Global Scalability",
+    summary:
+      "Why decoupling bioinformatics and knowledge graphs from single sequencing hardware vendors is essential for long-term institutional resilience.",
+    keyPoints: [
+      "Separates raw read ingestion adapters from downstream assembly, annotation, and AMR calling workflows.",
+      "Supports short- and long-read platforms under version-locked, reproducible container execution.",
+      "Preserves longitudinal comparability across multi-site laboratory networks upgrading instruments over time.",
+    ],
   },
   {
     id: 3,
-    category: "ROI & Strategy",
-    date: "February 20, 2026",
-    title: "What a growth audit actually reveals about your business.",
-    image:
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1000",
+    category: "Phage Therapeutics",
+    quarter: "Q3 2026",
+    format: "R&D Whitepaper Summary",
+    readTime: "7 min read",
+    title:
+      "Computational Phage-Host Matching: Moving Beyond Empirical Plaque Assays",
+    summary:
+      "Exploring how structural protein modeling and bacterial surface receptor genomics can narrow candidate bacteriophage libraries for MDR pathogens.",
+    keyPoints: [
+      "Uses receptor-binding protein analysis to prioritize phage candidates before wet-lab screening.",
+      "Pairs longitudinal MDR pathogen isolates with curated bacteriophage genomic libraries.",
+      "Operates as Research Use Only (RUO) discovery feeding regulated preclinical partner validation.",
+    ],
   },
   {
     id: 4,
-    category: "Risk Management",
-    date: "February 5, 2026",
-    title: "Scaling too fast: the risks nobody talks about.",
-    image:
-      "https://images.unsplash.com/photo-1531058020387-3be344556be6?w=1000",
+    category: "Biological AI",
+    quarter: "Q3 2026",
+    format: "Governance Brief",
+    readTime: "5 min read",
+    title:
+      "Privacy-Preserving Federated Surveillance Under India’s DPDP Act and EU GDPR",
+    summary:
+      "A practical framework for multi-hospital AMR intelligence that preserves institutional data sovereignty and patient privacy.",
+    keyPoints: [
+      "Keeps raw patient-identifiable records inside originating hospital and laboratory boundaries.",
+      "Aggregates de-identified genomic epidemiology signals for regional outbreak visibility.",
+      "Aligns consent-led workflows with both India’s DPDP Act principles and EU GDPR safeguards.",
+    ],
   },
   {
     id: 5,
-    category: "Risk Management",
-    date: "January 24, 2026",
-    title: "Why most growth strategies fail within 6 months.",
-    image:
-      "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=1000",
-  },
-  {
-    id: 6,
-    category: "ROI & Strategy",
-    date: "January 15, 2026",
-    title: "How to measure the real ROI of a growth engagement.",
-    image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1000",
-  },
-  {
-    id: 7,
-    category: "Implementation",
-    date: "November 5, 2025",
-    title: "Building a sales process that actually scales.",
-    image:
-      "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1000",
-  },
-  {
-    id: 8,
-    category: "Technology Selection",
-    date: "January 20, 2026",
-    title: "When to invest in RevOps tooling and when to wait.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000",
+    category: "Precision Medicine",
+    quarter: "Q2 2026",
+    format: "Clinical Perspective",
+    readTime: "6 min read",
+    title:
+      "From Static Annual Antibiograms to Dynamic, Pathogen-Aware Clinical Intelligence",
+    summary:
+      "How continuous microbiology data ingestion transforms static hospital PDFs into real-time decision-support assets for infectious disease teams.",
+    keyPoints: [
+      "Replaces once-a-year retrospective summaries with continuously refreshed resistance indices.",
+      "Connects phenotypic susceptibility trends with emerging genotypic resistance markers.",
+      "Retains clinician-in-the-loop interpretation across every stewardship recommendation.",
+    ],
   },
 ];
 
-const featuredArticle: Article = {
-  id: 0,
-  category: "Technology Selection",
-  date: "March 4, 2026",
-  title: "Your CRM is not the problem. Your process is.",
-  author: "Alex Tanaka",
-  authorRole: "Growth Operations Lead",
-  image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600",
-  featured: true,
-};
-
-const categories = [
-  "All",
-  "ROI & Strategy",
-  "Implementation",
-  "Technology Selection",
-  "Risk Management",
-];
-
-const ArticleCard: React.FC<{ article: Article; flip: boolean }> = ({
-  article,
-  flip,
-}) => {
+const BriefCard: React.FC<{
+  brief: InsightBrief;
+  flip: boolean;
+  onOpen: (brief: InsightBrief) => void;
+}> = ({ brief, flip, onOpen }) => {
   return (
-    <article className={`group relative isolate aspect-[1.05/1] cursor-pointer overflow-hidden bg-mist text-ink sm:aspect-[1.3/1] ${flip ? "petal-flip" : "petal"}`}>
-      {/* Background Image */}
-      <img
-        src={article.image}
-        alt={article.title}
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
-      />
-
-      {/* Image Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-white from-22% via-white/80 via-45% to-white/10 to-75%" />
-
-      {/* Category */}
-      <div className="absolute top-7 left-8 z-10 md:top-9 md:left-12">
-        <span className="inline-flex items-center gap-2.5 rounded-[14px_4px] bg-white/85 px-4 py-2 text-base font-medium">
-          <span className="h-3.5 w-3.5 rounded-full border-[3px] border-ring" />
-          {article.category}
-        </span>
-      </div>
-
-      {/* Article Content */}
-      <div className="absolute inset-x-0 bottom-0 z-10 p-7 md:p-10">
-        <p className="mb-2 text-[15px] text-ink-2">{article.date}</p>
-
-        <h3 className="title max-w-[19em] text-[22px] md:text-[clamp(1.5rem,2.1vw,2.1rem)]">
-          {article.title}
-        </h3>
-
-        <div className="mt-4 flex items-center gap-2 text-azure">
-          <span className="text-base font-semibold">Read article</span>
-          <span className="text-lg transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+    <motion.article
+      layout
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.97 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      className={`group flex h-full flex-col justify-between border border-line/80 bg-paper p-7 shadow-[0_20px_50px_-34px_rgb(87_74_142/0.22)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-steel hover:shadow-[0_28px_60px_-32px_rgb(87_74_142/0.32)] sm:p-8 ${
+        flip ? "petal-flip" : "petal"
+      }`}
+    >
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <span
+            className={`inline-flex items-center rounded-[12px_4px] border px-3 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase ${categoryBadgeStyles[brief.category]}`}
+          >
+            {brief.category}
+          </span>
+          <span className="shrink-0 text-xs font-medium text-ink-2 tabular-nums">
+            {brief.quarter}
+          </span>
         </div>
+
+        <p className="mt-5 text-xs font-medium text-ink-2">
+          {brief.format} • {brief.readTime}
+        </p>
+
+        <h2 className="title mt-2.5 text-[1.3rem] leading-[1.22] text-ink sm:text-[1.4rem]">
+          {brief.title}
+        </h2>
+
+        <p className="mt-3.5 text-sm leading-relaxed text-ink-2">
+          {brief.summary}
+        </p>
       </div>
-    </article>
+
+      <div className="mt-7 border-t border-line/80 pt-5">
+        <button
+          type="button"
+          onClick={() => onOpen(brief)}
+          className="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-azure transition-colors hover:text-primary-dark"
+        >
+          <span>Read Structured Brief</span>
+          <ArrowUpRight
+            size={16}
+            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </button>
+      </div>
+    </motion.article>
   );
 };
 
 const Insights: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState<"All" | InsightCategory>(
+    "All",
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedBrief, setSelectedBrief] = useState<InsightBrief | null>(null);
 
-  const filteredArticles =
-    activeCategory === "All"
-      ? articles
-      : articles.filter((article) => article.category === activeCategory);
+  const filteredBriefs = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return briefs.filter((brief) => {
+      const matchesCategory =
+        activeCategory === "All" || brief.category === activeCategory;
+      const matchesQuery =
+        !query ||
+        brief.title.toLowerCase().includes(query) ||
+        brief.summary.toLowerCase().includes(query) ||
+        brief.category.toLowerCase().includes(query) ||
+        brief.format.toLowerCase().includes(query);
+      return matchesCategory && matchesQuery;
+    });
+  }, [activeCategory, searchQuery]);
 
   return (
-    <main className="text-ink">
-      <PageHead>
-        <header>
-          <Scan
-            as="h1"
-            className="display !text-[clamp(3.25rem,10vw,10.5rem)] !leading-[0.95]"
-          >
-            Insights.
-          </Scan>
-
-          <p className="lede mt-7 max-w-[26em] text-ink-2">
-            Lessons, frameworks, and honest
-            <br />
-            takes on what it actually takes to grow.
-          </p>
-        </header>
-      </PageHead>
-
-      <div className="sheet bg-mist">
-        <div className="shell pt-10 pb-28 md:pt-16 md:pb-40">
-        {/* Featured Hero Article */}
-        <article className="petal group relative isolate mb-10 min-h-[480px] cursor-pointer overflow-hidden bg-mist text-ink md:mb-14 md:aspect-[2/1] md:min-h-0">
-          <img
-            src={featuredArticle.image}
-            alt={featuredArticle.title}
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-white from-22% via-white/80 via-45% to-white/10 to-75%" />
-
-          {/* Category */}
-          <div className="absolute top-8 left-8 z-10 md:top-12 md:left-16">
-            <span className="flex items-center gap-2.5 rounded-[14px_4px] bg-white/85 px-4 py-2 text-base font-medium">
-              <span className="h-3.5 w-3.5 rounded-full border-[3px] border-ring" />
-              {featuredArticle.category}
-            </span>
-          </div>
-
-          {/* Featured Content */}
-          <div className="absolute bottom-0 left-0 z-10 p-7 md:p-14">
-            <p className="mb-3 text-base text-ink-2">
-              {featuredArticle.date}
+    <MotionConfig reducedMotion="user">
+      <main className="text-ink">
+        <PageHead fade>
+          <header>
+            <p className="text-xs font-semibold tracking-[0.16em] text-azure uppercase sm:text-sm">
+              Scientific Knowledge Hub
             </p>
 
-            <h2 className="display max-w-[15em] !text-[clamp(1.75rem,4vw,4rem)]">
-              {featuredArticle.title}
-            </h2>
+            <Scan
+              as="h1"
+              className="display mt-4 max-w-[15em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
+            >
+              Research, Technical Perspectives &amp; Intelligence Briefs
+            </Scan>
 
-            <div className="mt-7 flex items-center gap-4">
-              <div className="h-12 w-12 overflow-hidden rounded-[14px_4px] bg-white/30">
-                <img
-                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100"
-                  alt=""
-                  className="h-full w-full object-cover"
-                />
-              </div>
+            <p className="lede mt-6 max-w-[44em] text-ink-2">
+              Original scientific perspectives from the BioCipher.ai team on
+              antimicrobial resistance, microbial genomics, privacy-preserving
+              surveillance, and computational therapeutic discovery.
+            </p>
+          </header>
+        </PageHead>
 
-              <div>
-                <p className="text-base font-semibold">
-                  {featuredArticle.author}
-                </p>
-                <p className="text-sm text-ink-2">
-                  {featuredArticle.authorRole}
-                </p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        {/* Category Filter */}
-        <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="process-mobile-carousel -mx-1 flex max-w-full items-center gap-1 overflow-x-auto px-1 py-1">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                aria-pressed={activeCategory === category}
-                className={`flex min-h-12 shrink-0 cursor-pointer items-center gap-2.5 px-5 text-[15px] font-semibold transition-[border-radius,background-color,color] duration-500 ${
-                  activeCategory === category
-                    ? "rounded-[22px_5px] bg-ink text-white"
-                    : "rounded-[5px_22px] text-ink-2 hover:bg-white hover:text-ink"
-                }`}
-              >
-                {activeCategory === category && (
-                  <span className="h-2 w-2 rounded-full bg-sky" />
-                )}
-                {category}
-              </button>
-            ))}
-          </div>
-
-          <div className="hidden min-h-12 shrink-0 items-center gap-2 border-b border-ink/40 focus-within:border-azure sm:flex">
-            <span className="text-xl">⌕</span>
-            <input
-              placeholder="Search..."
-              className="w-44 bg-transparent text-base outline-none placeholder:text-ink-2"
-            />
-          </div>
-        </div>
-
-        {/* Article Grid */}
         <section
-          className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
-          aria-label="Latest insights"
+          aria-label="Scientific briefs and technical perspectives"
+          className="sheet bg-mist"
         >
-          {filteredArticles.map((article, index) => (
-            <ArticleCard
-              key={article.id}
-              article={article}
-              flip={index % 4 === 1 || index % 4 === 2}
-            />
-          ))}
+          <div className="shell pt-14 pb-24 md:pt-20 md:pb-32">
+            {/* Filter & Search Bar */}
+            <div className="mb-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+              <div
+                role="tablist"
+                aria-label="Filter insights by topic"
+                className="process-mobile-carousel -mx-1 flex max-w-full items-center gap-2 overflow-x-auto px-1 py-1"
+              >
+                {categories.map((category) => {
+                  const active = activeCategory === category;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveCategory(category)}
+                      className={`relative flex min-h-11 shrink-0 cursor-pointer items-center gap-2 px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
+                        active
+                          ? "text-white"
+                          : "rounded-[18px_5px] border border-line bg-paper text-ink-2 hover:border-steel hover:text-ink"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="insights-active-filter"
+                          transition={{
+                            type: "spring",
+                            stiffness: 350,
+                            damping: 30,
+                          }}
+                          className="absolute inset-0 rounded-[18px_5px] bg-primary shadow-[0_12px_28px_-14px_rgb(87_74_142/0.5)]"
+                        />
+                      )}
+                      {active && (
+                        <span className="relative h-1.5 w-1.5 rounded-full bg-sky" />
+                      )}
+                      <span className="relative">{category}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <label className="flex min-h-11 shrink-0 items-center gap-2.5 border-b border-ink/30 px-1 transition-colors focus-within:border-azure sm:w-56">
+                <Search size={16} className="shrink-0 text-ink-2" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search briefs..."
+                  aria-label="Search briefs"
+                  className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-2"
+                />
+              </label>
+            </div>
+
+            {/* Briefs Grid */}
+            {filteredBriefs.length > 0 ? (
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+                <AnimatePresence mode="popLayout">
+                  {filteredBriefs.map((brief, index) => (
+                    <BriefCard
+                      key={brief.id}
+                      brief={brief}
+                      flip={index % 2 === 1}
+                      onOpen={setSelectedBrief}
+                    />
+                  ))}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <div className="petal border border-line bg-paper p-12 text-center">
+                <p className="title text-xl text-ink">
+                  No briefs match your current filter.
+                </p>
+                <p className="mt-2 text-sm text-ink-2">
+                  Try clearing your search or selecting another topic.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveCategory("All");
+                    setSearchQuery("");
+                  }}
+                  className="btn btn-night mt-6"
+                >
+                  Show all briefs
+                </button>
+              </div>
+            )}
+          </div>
         </section>
-        </div>
-      </div>
-    </main>
+
+        {/* Structured Brief Reader Modal */}
+        <AnimatePresence>
+          {selectedBrief && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setSelectedBrief(null)}
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/35 p-4 backdrop-blur-sm sm:p-6"
+            >
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="brief-dialog-title"
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 14, scale: 0.98 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                onClick={(e) => e.stopPropagation()}
+                className="petal relative max-h-[88svh] w-full max-w-2xl overflow-y-auto border border-line bg-paper p-7 shadow-[0_32px_90px_-30px_rgb(33_26_66/0.4)] sm:p-10"
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedBrief(null)}
+                  aria-label="Close brief"
+                  className="absolute top-6 right-6 flex h-10 w-10 cursor-pointer items-center justify-center rounded-[14px_4px] bg-mist text-ink transition-colors hover:bg-primary-soft"
+                >
+                  <X size={18} />
+                </button>
+
+                <div className="flex flex-wrap items-center gap-3 pr-12">
+                  <span
+                    className={`inline-flex items-center rounded-[12px_4px] border px-3 py-1 text-[11px] font-semibold tracking-[0.08em] uppercase ${categoryBadgeStyles[selectedBrief.category]}`}
+                  >
+                    {selectedBrief.category}
+                  </span>
+                  <span className="text-xs font-medium text-ink-2 tabular-nums">
+                    {selectedBrief.quarter}
+                  </span>
+                  <span className="text-xs font-medium text-ink-2">
+                    {selectedBrief.format} • {selectedBrief.readTime}
+                  </span>
+                </div>
+
+                <h2
+                  id="brief-dialog-title"
+                  className="title mt-5 text-[clamp(1.5rem,2.6vw,2.15rem)] leading-[1.2] text-ink"
+                >
+                  {selectedBrief.title}
+                </h2>
+
+                <p className="mt-4 text-base leading-relaxed text-ink-2">
+                  {selectedBrief.summary}
+                </p>
+
+                <div className="mt-7 rounded-[20px_6px] border border-line/80 bg-mist/70 p-6">
+                  <p className="text-xs font-semibold tracking-[0.14em] text-azure uppercase">
+                    Key Brief Takeaways
+                  </p>
+                  <ul className="mt-4 space-y-3">
+                    {selectedBrief.keyPoints.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-3 text-sm leading-relaxed text-ink"
+                      >
+                        <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                  <p className="text-xs text-ink-2">
+                    Summary preview • Contact our team for the full brief.
+                  </p>
+                  <a href="/contact" className="btn btn-night">
+                    Request Full Brief
+                  </a>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+    </MotionConfig>
   );
 };
 

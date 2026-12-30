@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const links = [
+  { label: "Platform", href: "/platform" },
   { label: "Case studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
   { label: "About us", href: "/about" },

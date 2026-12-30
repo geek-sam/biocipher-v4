@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import HomePage from "./routes/index";
+import PlatformPage from "./routes/platform";
 import CaseStudyPage from "./routes/caseStudy";
 import InsightsPage from "./routes/Insights";
 import AboutPage from "./routes/about";
@@ -16,6 +17,7 @@ export default function App() {
       {/* <PageTransition> */}
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/platform" element={<PlatformPage />} />
         <Route path="/case-studies" element={<CaseStudyPage />} />
         {/* <Route path="/case-studies/:slug" element={<CaseStudyDetailsPage />} /> */}
         <Route path="/insights" element={<InsightsPage />} />

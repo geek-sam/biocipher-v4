@@ -55,6 +55,7 @@ const Footer = () => {
   ];
 
   const navigation = [
+    { label: "Platform", href: "/platform" },
     { label: "Case Studies", href: "/case-studies" },
     { label: "Insights", href: "/insights" },
     { label: "About us", href: "/about" },
