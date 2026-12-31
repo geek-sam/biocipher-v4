@@ -135,7 +135,7 @@ const BriefCard: React.FC<{
       exit={{ opacity: 0, scale: 0.97 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       className={`group flex h-full flex-col justify-between border border-line/80 bg-paper p-7 shadow-[0_20px_50px_-34px_rgb(87_74_142/0.22)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-steel hover:shadow-[0_28px_60px_-32px_rgb(87_74_142/0.32)] sm:p-8 ${
-        flip ? "petal-flip" : "petal"
+        flip ? "petal-card-flip" : "petal-card"
       }`}
     >
       <div>
@@ -301,7 +301,7 @@ const Insights: React.FC = () => {
                 </AnimatePresence>
               </div>
             ) : (
-              <div className="petal border border-line bg-paper p-12 text-center">
+              <div className="petal-card border border-line bg-paper p-12 text-center">
                 <p className="title text-xl text-ink">
                   No briefs match your current filter.
                 </p>
@@ -343,7 +343,7 @@ const Insights: React.FC = () => {
                 exit={{ opacity: 0, y: 14, scale: 0.98 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="petal relative max-h-[88svh] w-full max-w-2xl overflow-y-auto border border-line bg-paper p-7 shadow-[0_32px_90px_-30px_rgb(33_26_66/0.4)] sm:p-10"
+                className="petal-card relative max-h-[88svh] w-full max-w-2xl overflow-y-auto border border-line bg-paper p-7 shadow-[0_32px_90px_-30px_rgb(33_26_66/0.4)] sm:p-10"
               >
                 <button
                   type="button"

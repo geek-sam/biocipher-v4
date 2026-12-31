@@ -72,7 +72,7 @@ const InteroperabilityAndMonitor: React.FC = () => {
       <div className="shell pt-20 md:pt-28">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           {/* Left: Healthcare Interoperability */}
-          <article className="petal flex flex-col justify-between border border-line/80 bg-paper p-7 shadow-[0_24px_60px_-38px_rgb(33_26_66/0.25)] sm:p-10">
+          <article className="petal-card flex flex-col justify-between border border-line/80 bg-paper p-7 shadow-[0_24px_60px_-38px_rgb(33_26_66/0.25)] sm:p-10">
             <div>
               <div className="flex items-center gap-2.5">
                 <span className="flex h-8 w-8 items-center justify-center rounded-[10px_3px] bg-accent-soft text-azure">
@@ -122,7 +122,7 @@ const InteroperabilityAndMonitor: React.FC = () => {
           </article>
 
           {/* Right: AMR & Pathogen Intelligence Monitor */}
-          <article className="petal-flip flex flex-col justify-between border border-line/80 bg-paper p-7 shadow-[0_24px_60px_-38px_rgb(33_26_66/0.25)] sm:p-10">
+          <article className="petal-card-flip flex flex-col justify-between border border-line/80 bg-paper p-7 shadow-[0_24px_60px_-38px_rgb(33_26_66/0.25)] sm:p-10">
             <div>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>

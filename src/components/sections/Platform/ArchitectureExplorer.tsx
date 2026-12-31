@@ -187,7 +187,7 @@ const ArchitectureExplorer: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="petal border border-line/70 bg-paper p-6 shadow-[0_24px_60px_-38px_rgb(87_74_142/0.25)] sm:p-9 lg:p-11"
+                  className="petal-card border border-line/70 bg-paper p-6 shadow-[0_24px_60px_-38px_rgb(87_74_142/0.25)] sm:p-9 lg:p-11"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6">
                     <div>

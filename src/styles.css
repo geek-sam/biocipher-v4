@@ -418,6 +418,7 @@ body {
 :root {
   --gutter: clamp(20px, 5.2vw, 84px);
   --petal: clamp(44px, 8vw, 128px);
+  --petal-card: clamp(28px, 3.6vw, 52px);
   --wing: linear-gradient(105deg, #27a5de, #95d4f6 28%, #7f86c2 62%, #ab7eb7);
   --out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -471,6 +472,12 @@ body {
   }
   .petal-sm {
     border-radius: 28px 6px;
+  }
+  .petal-card {
+    border-radius: var(--petal-card) 8px;
+  }
+  .petal-card-flip {
+    border-radius: 8px var(--petal-card);
   }
 
   /* Sections slide over one another on a single wing curve */

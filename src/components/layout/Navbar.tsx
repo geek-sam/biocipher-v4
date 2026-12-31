@@ -3,10 +3,14 @@ import { useLocation } from "react-router-dom";
 
 const links = [
   { label: "Platform", href: "/platform" },
+  { label: "Solutions", href: "/solutions" },
+  { label: "Technology", href: "/technology" },
+  { label: "Therapeutics", href: "/therapeutics" },
+  { label: "Partnerships", href: "/partnerships" },
   // { label: "Case studies", href: "/case-studies" },
-  { label: "Insights", href: "/insights" },
-  { label: "About us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  // { label: "Insights", href: "/insights" },
+  // { label: "About us", href: "/about" },
+  // { label: "Contact", href: "/contact" },
 ];
 
 const Navbar: React.FC = () => {
