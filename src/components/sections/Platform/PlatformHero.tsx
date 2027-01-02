@@ -1,7 +1,7 @@
 import React from "react";
 import { ArrowDownRight } from "lucide-react";
 import PageHead from "../../common/PageHead";
-import { Scan } from "../../common/Reveal";
+import EditorialHeroTitle from "../../common/EditorialHeroTitle";
 import {
   categoryStyles,
   type PlatformCategory,
@@ -27,12 +27,14 @@ const PlatformHero: React.FC = () => {
           The BioCipher.ai Intelligence Platform
         </p>
 
-        <Scan
-          as="h1"
-          className="display mt-4 max-w-[16em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
-        >
-          End-to-End Biological Data-to-Intelligence Architecture
-        </Scan>
+        <EditorialHeroTitle
+          lines={[
+            { text: "End-to-End", tone: "muted" },
+            { text: "Biological Data-", tone: "muted" },
+            { text: "To-Intelligence", tone: "strong" },
+            { text: "Architecture.", tone: "strong" },
+          ]}
+        />
 
         <p className="lede mt-6 max-w-[44em] text-ink-2">
           Explore how BioCipher.ai connects biological samples, molecular

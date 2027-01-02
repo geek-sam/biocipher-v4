@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Globe2 } from "lucide-react";
 import PageHead from "../../common/PageHead";
-import { Scan } from "../../common/Reveal";
+import EditorialHeroTitle from "../../common/EditorialHeroTitle";
 
 const regions = [
   "Asia",
@@ -36,13 +36,14 @@ const AboutHero: React.FC = () => {
           About Biocipher Labs Private Limited
         </p>
 
-        <Scan
-          as="h1"
-          className="display mt-4 max-w-[16em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
-        >
-          Building the Global Intelligence Infrastructure for Infectious
-          Diseases
-        </Scan>
+        <EditorialHeroTitle
+          lines={[
+            { text: "Building", tone: "muted" },
+            { text: "The Global", tone: "muted" },
+            { text: "Intelligence For", tone: "strong" },
+            { text: "Infectious Diseases.", tone: "strong" },
+          ]}
+        />
 
         <p className="lede mt-6 max-w-[46em] text-ink-2">
           Originated in India with international architectural standards,

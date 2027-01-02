@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { FlaskConical } from "lucide-react";
 import PageHead from "../../common/PageHead";
-import { Scan } from "../../common/Reveal";
+import EditorialHeroTitle from "../../common/EditorialHeroTitle";
 
 const TherapeuticsHero: React.FC = () => {
   return (
@@ -18,13 +18,14 @@ const TherapeuticsHero: React.FC = () => {
           R&amp;D &amp; Co-Development Pipeline
         </motion.span>
 
-        <Scan
-          as="h1"
-          className="display mt-5 max-w-[16em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
-        >
-          Translating Pathogen Intelligence into Next-Generation Therapeutic
-          Discovery
-        </Scan>
+        <EditorialHeroTitle
+          lines={[
+            { text: "Translating", tone: "muted" },
+            { text: "Pathogen Intelligence", tone: "muted" },
+            { text: "Into Next-Gen", tone: "strong" },
+            { text: "Therapeutic Discovery.", tone: "strong" },
+          ]}
+        />
 
         <p className="lede mt-6 max-w-[46em] text-ink-2">
           BioCipher.ai leverages longitudinal multidrug-resistant (MDR) pathogen

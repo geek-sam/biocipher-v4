@@ -7,15 +7,18 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import PageHead from "../../common/PageHead";
-import { Scan } from "../../common/Reveal";
+import EditorialHeroTitle from "../../common/EditorialHeroTitle";
 
 const CaseStudyHero = () => {
   return (
     <section className="text-ink">
       <PageHead>
-        <Scan className="display !text-[clamp(3rem,9.4vw,10rem)] !leading-[0.95]">
-          Case studies.
-        </Scan>
+        <EditorialHeroTitle
+          lines={[
+            { text: "Real", tone: "muted" },
+            { text: "Case Studies.", tone: "strong" },
+          ]}
+        />
 
         <p className="lede mt-7 max-w-[26em] text-ink-2">
           The work speaks for itself. Here's

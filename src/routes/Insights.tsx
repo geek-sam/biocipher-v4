@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import PageHead from "../components/common/PageHead";
-import { Scan } from "../components/common/Reveal";
+import EditorialHeroTitle from "../components/common/EditorialHeroTitle";
 
 type InsightCategory =
   | "AMR Surveillance"
@@ -211,12 +211,14 @@ const Insights: React.FC = () => {
               Scientific Knowledge Hub
             </p>
 
-            <Scan
-              as="h1"
-              className="display mt-4 max-w-[15em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
-            >
-              Research, Technical Perspectives &amp; Intelligence Briefs
-            </Scan>
+            <EditorialHeroTitle
+              lines={[
+                { text: "Research,", tone: "muted" },
+                { text: "Technical", tone: "muted" },
+                { text: "Perspectives &", tone: "strong" },
+                { text: "Intelligence Briefs.", tone: "strong" },
+              ]}
+            />
 
             <p className="lede mt-6 max-w-[44em] text-ink-2">
               Original scientific perspectives from the BioCipher.ai team on

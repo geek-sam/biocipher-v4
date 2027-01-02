@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import PageHead from "../../common/PageHead";
-import { Scan } from "../../common/Reveal";
+import EditorialHeroTitle from "../../common/EditorialHeroTitle";
 
 const highlights = [
   "4-Layer Modular Stack",
@@ -40,12 +40,14 @@ const TechnologyHero: React.FC = () => {
           Technology Architecture &amp; 20-Year Vision
         </p>
 
-        <Scan
-          as="h1"
-          className="display mt-4 max-w-[16em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
-        >
-          API-First, Cloud-Native &amp; Built to Evolve with Biological AI
-        </Scan>
+        <EditorialHeroTitle
+          lines={[
+            { text: "API-First,", tone: "muted" },
+            { text: "Cloud-Native &", tone: "muted" },
+            { text: "Built to Evolve With", tone: "strong" },
+            { text: "Biological AI.", tone: "strong" },
+          ]}
+        />
 
         <p className="lede mt-6 max-w-[44em] text-ink-2">
           Our modular four-layer architecture decouples wet-lab data generation
@@ -65,7 +67,7 @@ const TechnologyHero: React.FC = () => {
               <motion.span
                 key={label}
                 variants={itemVariants}
-                className="rounded-[14px_4px] border border-line bg-paper px-3.5 py-2 text-xs font-medium text-ink-2 shadow-xs sm:text-[13px]"
+                className="rounded-[14px_4px] border border-line bg-paper/90 px-3.5 py-2 text-xs font-medium text-ink-2 shadow-xs backdrop-blur-sm sm:text-[13px]"
               >
                 {label}
               </motion.span>

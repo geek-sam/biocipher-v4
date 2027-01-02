@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import PageHead from "../../common/PageHead";
-import { Scan } from "../../common/Reveal";
+import EditorialHeroTitle from "../../common/EditorialHeroTitle";
 
 const stats = [
   { value: "07", label: "Solution Domains", tint: "text-primary-dark" },
@@ -33,12 +33,14 @@ const SolutionsHero: React.FC = () => {
           Commercial &amp; Enterprise Solutions
         </p>
 
-        <Scan
-          as="h1"
-          className="display mt-4 max-w-[16em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
-        >
-          Actionable Infectious Disease Intelligence Across Seven Domains
-        </Scan>
+        <EditorialHeroTitle
+          lines={[
+            { text: "Actionable", tone: "muted" },
+            { text: "Infectious Disease", tone: "muted" },
+            { text: "Intelligence Across", tone: "strong" },
+            { text: "Seven Domains.", tone: "strong" },
+          ]}
+        />
 
         <p className="lede mt-6 max-w-[46em] text-ink-2">
           Every BioCipher.ai solution is transparently labeled by commercial

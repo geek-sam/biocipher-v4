@@ -2,7 +2,7 @@ import { Copy, Check } from "lucide-react";
 import { useState } from "react";
 import ContactSection from "../components/sections/CaseStudy/ContactSection";
 import PageHead from "../components/common/PageHead";
-import { Scan } from "../components/common/Reveal";
+import EditorialHeroTitle from "../components/common/EditorialHeroTitle";
 import FAQSection from "../components/sections/Home/FAQSection";
 
 const ContactPage: React.FC = () => {
@@ -22,9 +22,12 @@ const ContactPage: React.FC = () => {
     <main>
       <section id="contact">
         <PageHead fade>
-          <Scan className="display !text-[clamp(3.25rem,10vw,10.5rem)] !leading-[0.95]">
-            Contact.
-          </Scan>
+          <EditorialHeroTitle
+            lines={[
+              { text: "Let's", tone: "muted" },
+              { text: "Connect.", tone: "strong" },
+            ]}
+          />
 
           <p className="lede mt-7 max-w-[26em] text-ink-2">
             Book a 30-minute call or send us a

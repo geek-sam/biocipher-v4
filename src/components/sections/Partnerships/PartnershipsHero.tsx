@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 import PageHead from "../../common/PageHead";
-import { Scan } from "../../common/Reveal";
+import EditorialHeroTitle from "../../common/EditorialHeroTitle";
 
 const stats = [
   { label: "Partner Sectors", value: "08" },
@@ -40,13 +40,14 @@ const PartnershipsHero: React.FC = () => {
           Industries &amp; Strategic Partnerships
         </p>
 
-        <Scan
-          as="h1"
-          className="display mt-4 max-w-[16em] !text-[clamp(2.35rem,5.4vw,5.25rem)] !leading-[1.02] text-ink"
-        >
-          Partnering Across Clinical Care, Public Health, Research &amp;
-          Biopharma
-        </Scan>
+        <EditorialHeroTitle
+          lines={[
+            { text: "Partnering Across", tone: "muted" },
+            { text: "Clinical Care,", tone: "muted" },
+            { text: "Public Health,", tone: "strong" },
+            { text: "Research & Biopharma.", tone: "strong" },
+          ]}
+        />
 
         <p className="lede mt-6 max-w-[44em] text-ink-2">
           BioCipher.ai collaborates with institutions worldwide to turn

@@ -60,7 +60,6 @@ const Footer = () => {
     { label: "Technology", href: "/technology" },
     { label: "Therapeutics", href: "/therapeutics" },
     { label: "Partnerships", href: "/partnerships" },
-    { label: "Case Studies", href: "/case-studies" },
     { label: "Insights", href: "/insights" },
     { label: "About us", href: "/about" },
     { label: "Contact", href: "/contact" },
